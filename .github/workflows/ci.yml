@@ -1,0 +1,22 @@
+# Workflow of the public scratch repo (copied there in Part A1). It does not run in gatelane:
+# GitHub only runs workflows under the repository's top-level .github/workflows.
+name: CI
+on:
+  push:
+    branches: [main, "agent/**"]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m py_compile calc.py
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s tests -t .
