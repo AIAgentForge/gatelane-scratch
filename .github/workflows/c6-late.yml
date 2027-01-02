@@ -1,0 +1,20 @@
+# gatelane check T-14.6 (c6.sh): runs only when a label is added to a pull request.
+# late-optional is always skipped; late-marker makes sure the run has one job that runs.
+name: C6 late
+on:
+  pull_request:
+    types: [labeled]
+permissions:
+  contents: read
+jobs:
+  late-marker:
+    name: late-marker
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo label
+  late-optional:
+    name: late-optional
+    if: ${{ false }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo never
